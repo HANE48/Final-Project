@@ -19,6 +19,8 @@ public class TrendingScheduler {
     private List<String> defaultRank = Arrays.asList("스팸마요", "치킨마요", "햄버거", "피자", "치킨", "카레", "김치찜", "수육", "족발", "후라이드 치킨");
     private List<String> lastRank = defaultRank;
 
+    private final WebPushService ws;
+
     @PostConstruct
     public void init(){
         trendingService.initCache();
@@ -49,5 +51,8 @@ public class TrendingScheduler {
         trendingService.updateTrendingKeywords(finalRank);
     }
 
-
+    @Scheduled(fixedDelay = 60*24*1000)
+    public void alarm(){
+        ws.sendAllExpirationAlarms();
+    }
 }
