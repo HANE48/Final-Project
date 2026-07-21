@@ -56,9 +56,9 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         SELECT DISTINCT r.*, f.food_name FROM recipe_view r
         LEFT JOIN food f ON r.food_id = f.food_id
         LEFT JOIN category c ON f.category_id = c.category_id
-        WHERE status = 'ACTIVE'
+        WHERE
             <if test="category != null and category != ''">
-                AND REPLACE(c.category_name, ' ', '') = REPLACE(#{category}, ' ', '')
+                REPLACE(c.category_name, ' ', '') = REPLACE(#{category}, ' ', '')
             </if>
             <if test="maxCookTime > 0 and maxCookTime != 9999">
                 AND CAST(REPLACE(r.cooking_time, '분', '') AS UNSIGNED) &lt;= #{maxCookTime}
