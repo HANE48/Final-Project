@@ -66,7 +66,7 @@ public class RecipeController {
         model.addAttribute("totalPage", (totalCount + 8) / 9);
 
         // 레시피 전체를 불러와서 여기서 가공 후 프런트로 전송
-        List<RecipeVO> recipeList = recipeDao.selectRecipeList(searchDTO);
+        List<RecipeVO> recipeList = recipeDao.selectAll();
 
         String sort = searchDTO.getSort();
         // 카테고리 미선택시 최신순으로 정렬됨
