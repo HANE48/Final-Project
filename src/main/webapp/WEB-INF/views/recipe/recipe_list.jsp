@@ -167,28 +167,30 @@
                             </c:when>
                             <c:otherwise>
                                 <c:forEach items="${recipeList}" var="recipe">
-                                    <a href="/recipe_detail.do?recipe_id=${recipe.recipe_id}">
-                                        <div class="recipe-card">
-                                            <!--썸네일 이미지-->
-                                            <img src="/upload/recipe/${recipe.thumbnail}"/>
-                                            <div class="recipe-info">
-                                                <div class="recipe-title">${recipe.title}(${recipe.food_name})</div>
-                                                <div class="recipe-meta">
-                                                    ⏱ ${recipe.cooking_time}
-                                                    &nbsp;&nbsp;
-                                                    등록일자: ${recipe.created_date}
-                                                    <br>
-                                                    👁 ${recipe.view_count}
-                                                    &nbsp;&nbsp;
-                                                    <%-- 06-24 평점기능 추가한 부분 --%>
-                                                    <c:set var="rates" value="${(recipe.rating * 10) * 2}%"/>
-                                                    <div class="rate">
-                                                        <span style="width: ${rates};"></span>
-                                                    </div> 
+                                    <c:if test="${recipe.thumbnail ne "no_image.png"}">
+                                        <a href="/recipe_detail.do?recipe_id=${recipe.recipe_id}">
+                                            <div class="recipe-card">
+                                                <!--썸네일 이미지-->
+                                                <img src="/upload/recipe/${recipe.thumbnail}"/>
+                                                <div class="recipe-info">
+                                                    <div class="recipe-title">${recipe.title}(${recipe.food_name})</div>
+                                                    <div class="recipe-meta">
+                                                        ⏱ ${recipe.cooking_time}
+                                                        &nbsp;&nbsp;
+                                                        등록일자: ${recipe.created_date}
+                                                        <br>
+                                                        👁 ${recipe.view_count}
+                                                        &nbsp;&nbsp;
+                                                        <%-- 06-24 평점기능 추가한 부분 --%>
+                                                        <c:set var="rates" value="${(recipe.rating * 10) * 2}%"/>
+                                                        <div class="rate">
+                                                            <span style="width: ${rates};"></span>
+                                                        </div> 
+                                                    </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                    </a>
+                                        </a>
+                                    </c:if>
                                 </c:forEach>
                             </c:otherwise>
                         </c:choose>                                                                                                                        
