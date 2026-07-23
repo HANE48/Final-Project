@@ -167,7 +167,6 @@
                             </c:when>
                             <c:otherwise>
                                 <c:forEach items="${recipeList}" var="recipe">
-                                    <c:if test="${recipe.thumbnail ne "no_image.png"}">
                                         <a href="/recipe_detail.do?recipe_id=${recipe.recipe_id}">
                                             <div class="recipe-card">
                                                 <!--썸네일 이미지-->
@@ -190,7 +189,6 @@
                                                 </div>
                                             </div>
                                         </a>
-                                    </c:if>
                                 </c:forEach>
                             </c:otherwise>
                         </c:choose>                                                                                                                        
